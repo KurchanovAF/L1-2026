@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L1-2026 - Демонстрационный проект</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            line-height: 1.6; 
+            color: #333; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        header {
+            background: linear-gradient(90deg, #2c3e50 0%, #4a6491 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        }
+        .card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #3498db;
+        }
+        code {
+            background: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #e74c3c;
+        }
+        .button {
+            display: inline-block;
+            background: linear-gradient(90deg, #3498db 0%, #2ecc71 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+        .button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            border-top: 1px solid #ddd;
+            color: #7f8c8d;
+        }
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>L1-2026: Демонстрационный проект</h1>
+        <p class="subtitle">Лабораторная работа по веб-разработке | Репозиторий для тестирования</p>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="card">
+                <h3>📁 О проекте</h3>
+                <p>Это демонстрационный репозиторий для тестирования и отработки workflows.</p>
+                <p>Проект включает в себя:</p>
+                <ul>
+                    <li>Современную HTML5/CSS3 разметку</li>
+                    <li>Адаптивный дизайн (mobile-first)</li>
+                    <li>Интерактивные элементы на JavaScript</li>
+                    <li>Модульную структуру проекта</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>⚙️ Технологии</h3>
+                <p><strong>Frontend:</strong> HTML5, CSS3, JavaScript (ES6+)</p>
+                <p><strong>Инструменты:</strong> Git, GitHub, VS Code</p>
+                <p><strong>Дизайн:</strong> Flexbox, Grid, CSS Variables</p>
+                <p><strong>Деплой:</strong> GitHub Pages</p>
+            </div>
+
+            <div class="card">
+                <h3>🚀 Быстрый старт</h3>
+                <p>Чтобы запустить проект локально:</p>
+                <ol>
+                    <li>Клонируйте репозиторий: <code>git clone https://github.com/KurchanovAF/L1-2026.git</code></li>
+                    <li>Откройте файл <code>index.html</code> в браузере</li>
+                    <li>Для разработки используйте Live Server в VS Code</li>
+                </ol>
+                <a href="#" class="button" id="demoButton">▶️ Демо-кнопка</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>📊 Пример кода JavaScript</h3>
+            <pre><code>// calculator.js
+export class Calculator {
+    add(a, b) { return a + b; }
+    subtract(a, b) { return a - b; }
+    multiply(a, b) { return a * b; }
+    divide(a, b) { return b !== 0 ? a / b : 'Error'; }
+}
+
+// Использование
+const calc = new Calculator();
+console.log(calc.add(5, 3)); // 8</code></pre>
+            <button class="button" id="calcButton">Проверить калькулятор</button>
+            <p id="calcResult" style="margin-top: 1rem;"></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2024 Демонстрационный проект L1-2026 | Репозиторий для тестирования workflows</p>
+        <p>Последнее обновление: <span id="currentDate"></span></p>
+    </footer>
+
+    <script>
+        // Интерактивные элементы
+        document.getElementById('demoButton').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('✅ Демонстрация работает! Репозиторий активен.');
+        });
+
+        document.getElementById('calcButton').addEventListener('click', function() {
+            const calc = {
+                add: (a, b) => a + b,
+                subtract: (a, b) => a - b,
+                multiply: (a, b) => a * b,
+                divide: (a, b) => b !== 0 ? (a / b).toFixed(2) : 'Ошибка'
+            };
+            
+            const result = `5 + 3 = ${calc.add(5, 3)} | 10 / 3 = ${calc.divide(10, 3)}`;
+            document.getElementById('calcResult').innerHTML = 
+                `<strong>Результат:</strong> ${result}`;
+        });
+
+        // Установка текущей даты
+        const now = new Date();
+        document.getElementById('currentDate').textContent = 
+            now.toLocaleDateString('ru-RU', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+    </script>
+</body>
+</html>
